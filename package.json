@@ -1,0 +1,21 @@
+{
+  "name": "distributedmind-org",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "distributedmind.org: the website for Distributed Mind, an open research program on decentralized control.",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "^7.0.0",
+    "@sveltejs/kit": "^2.20.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "svelte": "^5.25.0",
+    "vite": "^6.2.0",
+    "wrangler": "^4.0.0"
+  }
+}

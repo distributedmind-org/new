@@ -1,0 +1,59 @@
+{
+  "name": "Distributed Mind",
+  "client": "distributedmind.org",
+  "scheme": "Dark",
+  "frosting": {
+    "colors": {
+      "bg": "#0F0F0F",
+      "surface": "#1C1C1C",
+      "border": "#2B2B2B",
+      "text": "#F3F3F3",
+      "muted": "#A1A1A1",
+      "accent": "#35A5F3",
+      "accent-text": "#35A5F3",
+      "button": "#F3F3F3",
+      "button-text": "#0F0F0F",
+      "progress-fill": "#35A5F3",
+      "progress-track": "#2B2B2B",
+      "ok": "#3FC6A0",
+      "warn": "#E59B37",
+      "bad": "#FE8477",
+      "series-1": "#35A5F3",
+      "series-2": "#E69F00",
+      "series-3": "#3FC6A0",
+      "series-4": "#CC79A7",
+      "tag-1": "#35A5F3"
+    }
+  },
+  "fontdant": {
+    "mode": "reading",
+    "faces": {
+      "display": "geist-mono",
+      "text": "geist",
+      "mono": "geist-mono"
+    },
+    "dials": {
+      "weights": {
+        "display": 500,
+        "title": 600
+      }
+    },
+    "roles": {
+      "heading-xl": {
+        "face": "text"
+      },
+      "heading-lg": {
+        "face": "text"
+      },
+      "eyebrow": {
+        "face": "display",
+        "weight": 500
+      },
+      "metric": {
+        "face": "display",
+        "weight": 500
+      }
+    }
+  },
+  "sprinkles": false
+}

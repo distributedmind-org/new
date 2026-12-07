@@ -1,0 +1,27 @@
+{
+  "name": "Distributed Mind",
+  "client": "distributedmind.org",
+  "scheme": "Light",
+  "frosting": {
+    "colors": {
+      "bg": "#FFFFFF", "surface": "#FAFAFA", "border": "#E6E6E6", "text": "#1A1B1D", "muted": "#555555",
+      "accent": "#0072B2", "accent-text": "#0072B2", "button": "#1A1B1D", "button-text": "#FFFFFF",
+      "progress-fill": "#0072B2", "progress-track": "#E6E6E6",
+      "ok": "#08795E", "warn": "#8F5A06", "bad": "#B4312B",
+      "series-1": "#0072B2", "series-2": "#E69F00", "series-3": "#009E73", "series-4": "#CC79A7",
+      "tag-1": "#0072B2"
+    }
+  },
+  "fontdant": {
+    "mode": "reading",
+    "faces": { "display": "geist-mono", "text": "geist", "mono": "geist-mono" },
+    "dials": { "weights": { "display": 500, "title": 600 } },
+    "roles": {
+      "heading-xl": { "face": "text" },
+      "heading-lg": { "face": "text" },
+      "eyebrow": { "face": "display", "weight": 500 },
+      "metric": { "face": "display", "weight": 500 }
+    }
+  },
+  "sprinkles": false
+}
