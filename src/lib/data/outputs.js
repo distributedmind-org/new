@@ -3,7 +3,7 @@
 export const outputs = [
   {
     id: 'hydra-1-prereg', type: 'Preregistration', group: 'Preregistrations',
-    title: 'Hydra Part 1: wiring vs chemistry, preregistration', venue: 'OSF',
+    title: 'Hydra Part 1: contacts or chemistry, preregistration', venue: 'OSF',
     status: 'Planned', date: '', doi: '', year: ''
   },
   {
@@ -18,7 +18,7 @@ export const outputs = [
   },
   {
     id: 'hydra-1-preprint', type: 'Preprint', group: 'Preprints',
-    title: 'Hydra Part 1: wiring vs chemistry', venue: 'bioRxiv or OSF Preprints',
+    title: 'Hydra Part 1: contacts or chemistry', venue: 'bioRxiv or OSF Preprints',
     status: 'Planned', date: '', doi: '', year: '', kind: 'Preprint'
   }
 ];

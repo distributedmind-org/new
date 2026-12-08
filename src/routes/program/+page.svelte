@@ -58,7 +58,7 @@
 <div style="display: flex; flex-direction: column; border-top: 1px solid var(--fr-border-strong)">
 <a href="/experiments/hydra-part-1" class="exp-row" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--fr-border); text-decoration: none; color: var(--fr-text)">
 <span class="fd-metric" style="color: var(--fr-accent)">01</span>
-<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 1: wiring vs chemistry</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">A statistical model of <em>Hydra</em>’s inner nerve net, grown from a 2025 electron-microscopy reconstruction, testing the published prediction that it runs on chemistry rather than contacts.</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 1: contacts or chemistry</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">A statistical model of <em>Hydra</em>’s inner nerve net, grown from a 2025 electron-microscopy reconstruction, testing the published prediction that it runs on chemistry rather than contacts.</span></span>
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned · in design</span>
 </a>
 <div class="exp-row" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--fr-border)">
@@ -75,9 +75,9 @@
 </div>
 <div style="border: 1px dashed var(--fr-border-strong); border-radius: 6px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
 <span style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="fd-heading-sm">BEAM robot</span><span class="pill pill-parked fd-ui-sm">Parked</span></span>
-<span class="fd-body-sm" style="color: var(--fr-muted)">A fun build and public demo. Its reflex control already lives in Part 1, as a simulation.</span>
+<span class="fd-body-sm" style="color: var(--fr-muted)">A fun build and public demo. Its reflex control will live in Part 1, as a simulation.</span>
 </div>
 </div>
-<p class="fd-body-sm" style="color: var(--fr-muted); padding-top: 8px">Requests for papers and data go out as needed. Sharing results with the labs that study these animals waits until Part 1 is finished.</p>
+<p class="fd-body-sm" style="color: var(--fr-muted); padding-top: 8px">Requests for papers and data go out as needed, and the labs whose data I use can see code and results early.</p>
 </div>
 </section>

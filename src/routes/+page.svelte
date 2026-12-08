@@ -38,7 +38,7 @@
 <p class="fd-eyebrow" style="color: var(--fr-accent)">Experiment 01 · Part 1 of 2</p>
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned · in design</span>
 </div>
-<h3 class="fd-heading-lg"><a href="/experiments/hydra-part-1" style="color: var(--fr-text); text-decoration: none">Hydra Part 1: wiring vs chemistry</a></h3>
+<h3 class="fd-heading-lg"><a href="/experiments/hydra-part-1" style="color: var(--fr-text); text-decoration: none">Hydra Part 1: contacts or chemistry</a></h3>
 <p class="fd-body" style="color: var(--fr-muted); max-width: 72ch">A statistical model of <em>Hydra</em>’s inner nerve net, grown from a 2025 electron-microscopy reconstruction, run with signals through contacts only and with neuropeptides drifting between cells. Both get scored against published calcium-imaging recordings.</p>
 <ol class="steps" aria-label="Status timeline" style="list-style: none; margin: 8px 0 0; padding: 0">
 <li aria-current="step" style="border-top: 4px solid var(--fr-progress-fill); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
@@ -105,12 +105,12 @@
 <a href="https://github.com/distributedmind-org" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--fr-border); border-radius: 6px; text-decoration: none; color: var(--fr-text)">
 <span style="display: flex; justify-content: space-between; align-items: center"><span class="fd-eyebrow" style="color: var(--fr-muted)">GitHub</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="color: var(--fr-accent)"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
 <span class="fd-heading-sm">Code</span>
-<span class="fd-body-sm" style="color: var(--fr-muted)">Every model, with run-it-yourself instructions.</span>
+<span class="fd-body-sm" style="color: var(--fr-muted)">Every model, with run-it-yourself instructions, as each one is released.</span>
 </a>
 <a href={site.osf} style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--fr-border); border-radius: 6px; text-decoration: none; color: var(--fr-text)">
 <span style="display: flex; justify-content: space-between; align-items: center"><span class="fd-eyebrow" style="color: var(--fr-muted)">OSF</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="color: var(--fr-accent)"><path d="M5 11L11 5M6 5h5v5"/></svg></span>
 <span class="fd-heading-sm">Preregistrations</span>
-<span class="fd-body-sm" style="color: var(--fr-muted)">Each plan is posted before the data is touched.</span>
+<span class="fd-body-sm" style="color: var(--fr-muted)">Each plan gets posted before the test data is touched.</span>
 </a>
 <a href={site.orcid ? "https://orcid.org/" + site.orcid : "https://orcid.org/"} style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--fr-border); border-radius: 6px; text-decoration: none; color: var(--fr-text)">
 <span style="display: flex; justify-content: space-between; align-items: center"><span class="fd-eyebrow" style="color: var(--fr-muted)">ORCID</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="color: var(--fr-accent)"><path d="M5 11L11 5M6 5h5v5"/></svg></span>

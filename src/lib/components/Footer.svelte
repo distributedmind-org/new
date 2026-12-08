@@ -12,7 +12,7 @@
       <a href="/program">Program</a><a href={site.substack}>Substack</a>
       <a href="/experiments/hydra-part-1">Experiments</a><a href={site.github}>GitHub</a>
       <a href="/notebook">Notebook</a><a href={site.osf}>OSF</a>
-      <a href="/outputs">Outputs</a><a href={site.zenodo}>Zenodo</a>
+      <a href="/outputs">Outputs</a>
       <a href="/about">About</a><a href={site.linkedin}>LinkedIn</a>
       <a href="/about#contact">Contact</a><a href={site.personal}>ezrashively.com</a>
     </nav>

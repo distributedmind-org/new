@@ -4,9 +4,9 @@
 </script>
 
 <svelte:head>
-  <title>Hydra Part 1: wiring vs chemistry · Distributed Mind</title>
+  <title>Hydra Part 1: contacts or chemistry · Distributed Mind</title>
   <meta name="description" content="A statistical model of the Hydra nerve net, grown from a 2025 electron-microscopy reconstruction, testing whether its inner net runs on contacts between neurons or on chemistry drifting between them." />
-  <meta property="og:title" content="Hydra Part 1: wiring vs chemistry · Distributed Mind" />
+  <meta property="og:title" content="Hydra Part 1: contacts or chemistry · Distributed Mind" />
   <meta property="og:description" content="A statistical model of the Hydra nerve net, grown from a 2025 electron-microscopy reconstruction, testing whether its inner net runs on contacts between neurons or on chemistry drifting between them." />
 </svelte:head>
 
@@ -17,7 +17,7 @@
 <p class="fd-eyebrow" style="color: var(--fr-accent)">Experiment 01 · Part 1 of 2</p>
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned · in design</span>
 </div>
-<h1 class="fd-heading-xl" style="max-width: 22ch">Hydra Part 1: wiring vs chemistry</h1>
+<h1 class="fd-heading-xl" style="max-width: 22ch">Hydra Part 1: contacts or chemistry</h1>
 <p class="fd-body fd-prose">In 2025 the Yuste and Lichtman labs reconstructed part of <em>Hydra</em>’s inner nerve net under the electron microscope and proposed that it runs mostly on chemistry, not on contacts between neurons. This experiment tests that proposal with an open statistical model of the net, scored against real recordings.</p>
 </div>
 </section>
@@ -90,7 +90,7 @@
 <h2 class="fd-heading-md">What this can and can’t show</h2>
 <p class="fd-body fd-prose">This models a nerve net, not a whole animal. A good match would show that a mechanism is enough to produce lifelike activity patterns in the model. It would not show that <em>Hydra</em> itself works that way.</p>
 <p class="fd-body fd-prose">The nets are estimates, and the limits are stated up front: the rules come from one small animal and about half of its endoderm; twenty neurons may not show the true mix of types; the ectoderm is not covered, though the paper reports processes crossing between the layers; nobody yet knows what handshakes do; peptide spread rates are unmeasured; and <em>Hydra</em> rebuilds its nerve net every few weeks, so any map is a snapshot.</p>
-<p class="fd-body fd-prose">The end goal is an open, statistically built model of the whole <em>Hydra</em> nerve net. It will not be exact. It will be documented, released under the MIT licence, and built so others can test it, improve it and replace pieces of it.</p>
+<p class="fd-body fd-prose">The long-term aim is an open, statistically built model of the whole <em>Hydra</em> nerve net. It will not be exact. It will be documented, released under the MIT licence, and built so others can test it, improve it and replace pieces of it.</p>
 </section>
 
 </article>
