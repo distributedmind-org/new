@@ -74,7 +74,7 @@
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px">
 <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <h2 id="contact" class="fd-heading-lg">Say hello</h2>
-<p class="fd-body" style="color: var(--fr-muted); max-width: 56ch">If you work on nerve nets, embodied models or distributed agents, Tell me what I’m missing.</p>
+<p class="fd-body" style="color: var(--fr-muted); max-width: 56ch">If you work on nerve nets, embodied models or distributed agents, tell me what I’m missing.</p>
 <a href="mailto:{site.email}" class="btn fd-ui--button" style="align-self: flex-start; margin-top: 12px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>Email me</a>
 </div>
 <dl style="flex: 1 1 320px; margin: 0; display: flex; flex-direction: column">
