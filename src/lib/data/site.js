@@ -8,7 +8,7 @@ export const site = {
   personal: 'https://ezrashively.com/',
   osf: 'https://osf.io/',
   zenodo: 'https://zenodo.org/',
-  orcid: '', // add the ORCID iD here once registered, e.g. '0000-0000-0000-0000'
+  orcid: '0009-0008-9711-6646',
   dryad: 'https://doi.org/10.5061/dryad.h9w0vt4q3'
 };
 export const nav = [
