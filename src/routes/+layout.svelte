@@ -5,6 +5,7 @@
   import { recipes, firstPaintHead, FONT_BASE } from '$lib/theme/theme.js';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import HydraDrift from '$lib/hydra/HydraDrift.svelte';
 
   let { children } = $props();
   const head = firstPaintHead();
@@ -30,3 +31,4 @@
   <main id="main" style="flex: 1">{@render children()}</main>
   <Footer />
 </div>
+<HydraDrift />

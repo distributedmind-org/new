@@ -28,6 +28,19 @@ Live at **https://distributedmind.org** (short link: distmind.org). Lab notebook
 
 Pushing to `main` redeploys the site.
 
+## Hydra screensaver (Easter egg)
+
+After a page sits idle, real *Hydra* from Hanson et al. 2024 (Scientific Reports; Dryad, CC0) drift across the
+screen. Settings live in Cloudflare KV (binding `HYDRA`) and are edited at **/admin/hydra**, behind Cloudflare
+Access. Publishing there changes the live site within a minute; no deploy needed. Off by default.
+
+- `src/lib/hydra/settings.js`: every setting, its range and default
+- `src/lib/hydra/engine.js`: drawing and motion (shared by the site and the admin preview)
+- `src/lib/hydra/HydraDrift.svelte`: idle timer and site layer, mounted once in the root layout
+- `static/hydra/*.mp4`: the clips, each a 2×2 grid (colour, transparency, flash map, flash halo) so brightness can
+  change live in every browser
+- `/api/hydra` (public, read-only) and `/api/admin/hydra` (Access-protected, also checked in code)
+
 ## Run it locally
 
 ```
