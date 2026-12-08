@@ -16,7 +16,7 @@
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p class="fd-eyebrow" style="color: var(--fr-muted)">Independent · open research program</p>
 <h1 id="mission" class="fd-display">Intelligence without a center.</h1>
-<p class="fd-body fd-prose">Distributed Mind asks how little central control a system can have and still behave adaptively. I test that with small, open, preregistered models, starting with an animal that has no brain at all.</p>
+<p class="fd-body fd-prose">Distributed Mind asks how little central control a system can have and still behave adaptively. I’ll test that with small, open models, each preregistered before its test data is opened, starting with an animal that has no brain at all.</p>
 <p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">What I’m studying: <em>Hydra</em> is a freshwater animal about a centimetre long. It has no brain, only a diffuse net of neurons, yet it contracts, stretches and feeds in coordinated ways. My first experiment tests a prediction the Yuste and Lichtman labs made in 2025: that part of that net runs on chemistry drifting between neurons rather than on contacts between them.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 8px">
 <a href="/experiments/hydra-part-1" class="btn fd-ui--button">Read the current experiment<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>

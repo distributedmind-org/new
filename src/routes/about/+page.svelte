@@ -23,7 +23,7 @@
 <p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">I’ve been a design researcher since 2004. I studied industrial design, earned a master’s in Italian history, then spent more than six years at Amazon doing ethnography inside DevOps, machine learning and AI teams. Different rooms, same habit. I watch how people and systems actually behave, not how the org chart says they should. I also build things: software, robotics, FDM printing and laser cutting. Off the clock it’s spreadsheets, post-rock and pugs. GY!BE!</p>
 <p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">Then I met <em>Hydra</em>. It’s a tiny freshwater animal with no brain, just a loose net of neurons, and it still coordinates. I wanted to know how. I’m insatiably curious and I love science, and this one got under my skin.</p>
 <p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">Most AI today assumes something has to be in charge: one model, one plan, one place where decisions get made. <em>Hydra</em> gets by without that. I want to know how far a system can go without a center, and what that could mean for the next generation of AI.</p>
-<p class="fd-body" style="color: var(--fr-text); max-width: 64ch">This is a lab notebook. Follow along to track preregistrations, models and results as the work moves, and you can find my research on {#if site.orcid}<a href={"https://orcid.org/" + site.orcid}>ORCID</a>{:else}ORCID (my iD is on its way){/if}. I’d genuinely love feedback and collaborators, so if this sounds like your kind of question, <a href="https://distmind.substack.com/subscribe">subscribe</a> and say hi.</p>
+<p class="fd-body" style="color: var(--fr-text); max-width: 64ch">This is a lab notebook. Follow along to track preregistrations, models and results as the work moves, and you can find my research on {#if site.orcid}<a href={"https://orcid.org/" + site.orcid}>ORCID</a>{:else}ORCID (my iD is on its way){/if}. Feedback and collaborators are welcome. If this sounds like your kind of question, <a href="https://distmind.substack.com/subscribe">subscribe</a> and say hi.</p>
 </div>
 </div>
 </section>
@@ -49,7 +49,7 @@
 <div style="background: var(--fr-surface); border: 1px solid var(--fr-border); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--fr-accent)"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
 <h3 class="fd-heading-sm">Plans before data</h3>
-<p class="fd-body-sm" style="color: var(--fr-muted)">Every study is preregistered. Changes from the plan get reported, not buried.</p>
+<p class="fd-body-sm" style="color: var(--fr-muted)">Every study will be preregistered before its test data is opened. Changes from the plan get reported, not buried.</p>
 </div>
 <div style="background: var(--fr-surface); border: 1px solid var(--fr-border); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--fr-accent)"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
@@ -74,7 +74,7 @@
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px">
 <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <h2 id="contact" class="fd-heading-lg">Say hello</h2>
-<p class="fd-body" style="color: var(--fr-muted); max-width: 56ch">If you work on nerve nets, embodied models or distributed agents, I’d really love to hear what I’m missing.</p>
+<p class="fd-body" style="color: var(--fr-muted); max-width: 56ch">If you work on nerve nets, embodied models or distributed agents, Tell me what I’m missing.</p>
 <a href="mailto:{site.email}" class="btn fd-ui--button" style="align-self: flex-start; margin-top: 12px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>Email me</a>
 </div>
 <dl style="flex: 1 1 320px; margin: 0; display: flex; flex-direction: column">
