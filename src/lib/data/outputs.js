@@ -8,12 +8,12 @@ export const outputs = [
   },
   {
     id: 'hydra-1-code', type: 'Code', group: 'Code',
-    title: 'Hydra nerve-net model, release v1', venue: 'GitHub, archived on Zenodo',
+    title: 'Open statistical model of the Hydra nerve net, release v1', venue: 'GitHub, archived on Zenodo',
     status: 'Planned', date: '', doi: '', year: '', kind: 'Software'
   },
   {
     id: 'hydra-1-data', type: 'Dataset', group: 'Datasets',
-    title: 'Hydra Part 1 model outputs', venue: 'Zenodo',
+    title: 'Hydra Part 1 generated nets and model outputs', venue: 'Zenodo',
     status: 'Planned', date: '', doi: '', year: '', kind: 'Data set'
   },
   {

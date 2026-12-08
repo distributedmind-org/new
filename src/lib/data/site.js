@@ -6,7 +6,7 @@ export const site = {
   github: 'https://github.com/distributedmind-org',
   linkedin: 'https://www.linkedin.com/in/eshively/',
   personal: 'https://ezrashively.com/',
-  osf: 'https://osf.io/',
+  osf: 'https://osf.io/r39gu/',
   zenodo: 'https://zenodo.org/',
   orcid: '0009-0008-9711-6646',
   dryad: 'https://doi.org/10.5061/dryad.h9w0vt4q3'

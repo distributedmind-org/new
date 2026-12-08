@@ -17,7 +17,7 @@
 <p class="fd-eyebrow" style="color: var(--fr-muted)">Independent · open research program</p>
 <h1 id="mission" class="fd-display">Intelligence without a center.</h1>
 <p class="fd-body fd-prose">Distributed Mind asks how little central control a system can have and still behave adaptively. I test that with small, open, preregistered models, starting with an animal that has no brain at all.</p>
-<p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">What I’m studying: <em>Hydra</em> is a freshwater animal about a centimetre long. It has no brain, only a diffuse net of neurons, yet it contracts, stretches and feeds in coordinated ways. My first experiment asks whether the wiring of that net is enough to explain its recorded activity, or whether chemical signaling between neurons is needed too.</p>
+<p class="fd-body" style="color: var(--fr-muted); max-width: 64ch">What I’m studying: <em>Hydra</em> is a freshwater animal about a centimetre long. It has no brain, only a diffuse net of neurons, yet it contracts, stretches and feeds in coordinated ways. My first experiment tests a prediction the Yuste and Lichtman labs made in 2025: that part of that net runs on chemistry drifting between neurons rather than on contacts between them.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 8px">
 <a href="/experiments/hydra-part-1" class="btn fd-ui--button">Read the current experiment<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 <a href="/program" class="fd-ui">How the program works</a>
@@ -39,18 +39,18 @@
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned · in design</span>
 </div>
 <h3 class="fd-heading-lg"><a href="/experiments/hydra-part-1" style="color: var(--fr-text); text-decoration: none">Hydra Part 1: wiring vs chemistry</a></h3>
-<p class="fd-body" style="color: var(--fr-muted); max-width: 72ch">Does a model built from <em>Hydra</em>’s real wiring map explain its recorded nerve-net activity, or does adding neuropeptide signaling explain it better? Both versions will be scored against published calcium-imaging recordings.</p>
+<p class="fd-body" style="color: var(--fr-muted); max-width: 72ch">A statistical model of <em>Hydra</em>’s inner nerve net, grown from a 2025 electron-microscopy reconstruction, run with signals through contacts only and with neuropeptides drifting between cells. Both get scored against published calcium-imaging recordings.</p>
 <ol class="steps" aria-label="Status timeline" style="list-style: none; margin: 8px 0 0; padding: 0">
 <li aria-current="step" style="border-top: 4px solid var(--fr-progress-fill); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
-<span class="fd-eyebrow" style="color: var(--fr-accent)">01 · Preregister</span>
-<span class="fd-body-sm" style="color: var(--fr-text)">In design now</span>
+<span class="fd-eyebrow" style="color: var(--fr-accent)">01 · Gather and check</span>
+<span class="fd-body-sm" style="color: var(--fr-text)">Now</span>
 </li>
 <li style="border-top: 4px solid var(--fr-progress-track); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
-<span class="fd-eyebrow" style="color: var(--fr-muted)">02 · Build</span>
+<span class="fd-eyebrow" style="color: var(--fr-muted)">02 · Measure and grow</span>
 <span class="fd-body-sm" style="color: var(--fr-muted)">Not started</span>
 </li>
 <li style="border-top: 4px solid var(--fr-progress-track); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
-<span class="fd-eyebrow" style="color: var(--fr-muted)">03 · Run</span>
+<span class="fd-eyebrow" style="color: var(--fr-muted)">03 · Preregister and run</span>
 <span class="fd-body-sm" style="color: var(--fr-muted)">Not started</span>
 </li>
 <li style="border-top: 4px solid var(--fr-progress-track); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">

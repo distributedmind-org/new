@@ -58,12 +58,12 @@
 <div style="display: flex; flex-direction: column; border-top: 1px solid var(--fr-border-strong)">
 <a href="/experiments/hydra-part-1" class="exp-row" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--fr-border); text-decoration: none; color: var(--fr-text)">
 <span class="fd-metric" style="color: var(--fr-accent)">01</span>
-<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 1: wiring vs chemistry</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">An open nerve-net model built from <em>Hydra</em>’s wiring map, testing whether chemical signaling explains the recorded activity better than wiring alone.</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 1: wiring vs chemistry</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">A statistical model of <em>Hydra</em>’s inner nerve net, grown from a 2025 electron-microscopy reconstruction, testing the published prediction that it runs on chemistry rather than contacts.</span></span>
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned · in design</span>
 </a>
 <div class="exp-row" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--fr-border)">
 <span class="fd-metric" style="color: var(--fr-muted)">02</span>
-<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 2: the model in a body</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">The same model running a small robot on a Raspberry Pi, testing whether coordinated behavior holds up in a real closed loop.</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span class="fd-heading-md">Hydra Part 2: the model in a body</span><span class="fd-body-sm" style="color: var(--fr-muted); max-width: 70ch">After more experiments in simulation, the model moves into real, non-simulated robotics. The details are still open.</span></span>
 <span class="pill fd-ui-sm"><span class="dot"></span>Planned</span>
 </div>
 </div>
@@ -78,6 +78,6 @@
 <span class="fd-body-sm" style="color: var(--fr-muted)">A fun build and public demo. Its reflex control already lives in Part 1, as a simulation.</span>
 </div>
 </div>
-<p class="fd-body-sm" style="color: var(--fr-muted); padding-top: 8px">Outreach to the labs that study these animals waits until both parts are finished.</p>
+<p class="fd-body-sm" style="color: var(--fr-muted); padding-top: 8px">Requests for papers and data go out as needed. Sharing results with the labs that study these animals waits until Part 1 is finished.</p>
 </div>
 </section>
