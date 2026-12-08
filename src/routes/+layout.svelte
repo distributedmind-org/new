@@ -12,8 +12,7 @@
   function initialMode() {
     if (!browser) return 'light';
     const saved = document.documentElement.getAttribute('data-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return saved === 'dark' ? 'dark' : 'light';
   }
   let mode = $state(initialMode());
 

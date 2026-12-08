@@ -8,8 +8,4 @@
   .bell { fill: transparent; transition: fill .2s; }
   :global(:root[data-theme="dark"]) .bell { fill: var(--fr-accent-selected); }
   :global(:root[data-theme="dark"]) .moon-jelly { color: var(--fr-accent); }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .bell { fill: var(--fr-accent-selected); }
-    :global(:root:not([data-theme="light"])) .moon-jelly { color: var(--fr-accent); }
-  }
 </style>

@@ -8,8 +8,8 @@ import dark from './recipe-dark.json';
 export const recipes = { light, dark };
 export const FONT_BASE = '/fonts';
 
-/* First paint: the light recipe as Fournée writes it, plus the dark recipe scoped so it applies when the
-   visitor's system is dark (and they haven't chosen light) or when they've chosen dark. */
+/* First paint: the light recipe as Fournée writes it, plus the dark recipe, which applies only when the
+   visitor has chosen dark with the moon jellyfish switch. Everyone starts in light. */
 export function firstPaintHead() {
   const L = miseHead(light, { baseUrl: FONT_BASE });
   const D = miseHead(dark, { baseUrl: FONT_BASE });
@@ -17,9 +17,7 @@ export function firstPaintHead() {
   let darkCss = '';
   if (darkVars) {
     const body = darkVars[0].replace(':root:root:root', '').trim();
-    darkCss =
-      `@media (prefers-color-scheme: dark) { :root:root:root:not([data-theme="light"]) ${body} }\n` +
-      `:root:root:root[data-theme="dark"] ${body}`;
+    darkCss = `:root:root:root[data-theme="dark"] ${body}`;
   }
   return L.html + `<style id="mise-dark">${darkCss}</style>`;
 }

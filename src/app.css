@@ -44,10 +44,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fr-accent); out
 .menu-btn { display: none !important; }
 /* light/dark artwork swaps (logos are files, never live type) */
 .only-dark { display: none !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .only-dark { display: block !important; }
-  :root:not([data-theme="light"]) .only-light { display: none !important; }
-}
 :root[data-theme="dark"] .only-dark { display: block !important; }
 :root[data-theme="dark"] .only-light { display: none !important; }
 @media (max-width: 760px) {
