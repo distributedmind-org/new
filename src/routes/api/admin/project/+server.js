@@ -8,20 +8,37 @@ export const prerender = false;
 const STALE_MS = 6 * 3600e3;
 
 const str = (v, n = 300) => String(v ?? '').slice(0, n).trim();
+const CHANNELS = ['substack', 'note', 'linkedin', 'facebook'];
+const STATES = ['prepared', 'posting', 'done', 'failed', 'skipped', 'unknown'];
+const link = (v) => (/^https?:\/\//.test(String(v || '')) ? String(v).slice(0, 400) : '');
+function cleanEntry(e) {
+  const ch = {};
+  for (const c of CHANNELS) {
+    const x = e?.channels?.[c] || {};
+    ch[c] = { state: STATES.includes(x.state) ? x.state : 'unknown', url: link(x.url), at: x.at ? String(x.at).slice(0, 30) : null, note: str(x.note, 200) };
+  }
+  return {
+    id: str(e?.id, 80) || crypto.randomUUID().slice(0, 8), title: str(e?.title, 200), url: link(e?.url),
+    date: day(e?.date) || new Date().toISOString().slice(0, 10),
+    status: ['prepared', 'in-progress', 'finished'].includes(e?.status) ? e.status : 'finished',
+    now: e?.status === 'in-progress' ? str(e?.now, 240) : '', channels: ch,
+    followUps: Array.isArray(e?.followUps) ? e.followUps.slice(0, 10).map((f) => str(f, 200)).filter(Boolean) : []
+  };
+}
 const day = (v) => (/^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : null);
 
 export async function GET({ request, platform, url }) {
   const email = await requireAdmin(request);
   const kv = platform?.env?.ADMIN;
   if (!kv) error(500, 'Admin store is not connected.');
-  const [phase, followups, journal, keys, cached] = await Promise.all(['phase', 'followups', 'journal', 'keys', 'checks'].map((k) => kv.get(k, 'json')));
+  const [phase, followups, journal, keys, cached, ledger] = await Promise.all(['phase', 'followups', 'journal', 'keys', 'checks', 'ledger'].map((k) => kv.get(k, 'json')));
   let checks = cached;
   if (url.searchParams.get('refresh') === '1' || !checks || Date.now() - Date.parse(checks.at) > STALE_MS) {
     checks = await runChecks(keys || {});
     await kv.put('checks', JSON.stringify(checks));
   }
   return json({
-    email, phase: phase || null, followups: followups || [], journal: journal || [], checks,
+    email, phase: phase || null, followups: followups || [], journal: journal || [], ledger: ledger || [], checks,
     zotero: { connected: !!(keys?.zotero?.key), userId: keys?.zotero?.userId || '' }
   }, { headers: { 'cache-control': 'no-store' } });
 }
@@ -48,6 +65,10 @@ export async function PUT({ request, platform }) {
   if (Array.isArray(b.journal)) {
     out.journal = b.journal.slice(0, 300).map((j) => ({ date: day(j.date), text: str(j.text, 300), url: /^https?:\/\//.test(str(j.url, 400)) ? str(j.url, 400) : '' })).filter((j) => j.date && j.text);
     await kv.put('journal', JSON.stringify(out.journal));
+  }
+  if (Array.isArray(b.ledger)) {
+    out.ledger = b.ledger.slice(0, 200).map(cleanEntry).filter((e) => e.title);
+    await kv.put('ledger', JSON.stringify(out.ledger));
   }
   if (b.zotero) {
     const keys = (await kv.get('keys', 'json')) || {};

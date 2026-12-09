@@ -36,11 +36,65 @@ export function dueWords(due, now = new Date()) {
   return `due ${short(d, now)}`;
 }
 
+export const CHANNELS = [
+  { id: 'substack', label: 'Substack' },
+  { id: 'note', label: 'Notes' },
+  { id: 'linkedin', label: 'LinkedIn' },
+  { id: 'facebook', label: 'Facebook' }
+];
+const chLabel = (id) => CHANNELS.find((c) => c.id === id)?.label || id;
+
+/** "A, B and C" */
+export function andList(xs) {
+  if (xs.length <= 1) return xs.join('');
+  return xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
+}
+
+/** Posts: ledger entries, plus Substack posts that never got a ledger entry. */
+export function posts(data) {
+  const ledger = data.ledger || [];
+  const feed = data.checks?.results?.substack?.posts || [];
+  const norm = (u) => String(u || '').replace(/[?#].*$/, '').replace(/\/$/, '');
+  const out = ledger.map((e) => ({ ...e, fromFeed: false }));
+  for (const p of feed) {
+    if (!out.some((e) => norm(e.url) === norm(p.url) || e.title === p.title)) {
+      out.push({ id: 'feed-' + norm(p.url).split('/').at(-1), title: p.title, url: p.url, date: (p.date || '').slice(0, 10), status: 'finished', fromFeed: true,
+        channels: { substack: { state: 'done', url: p.url, at: p.date }, note: { state: 'unknown' }, linkedin: { state: 'unknown' }, facebook: { state: 'unknown' } } });
+    }
+  }
+  return out.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+
+/** Where a post went and where it still has to go. */
+export function reach(entry) {
+  const went = [], missing = [], unknown = [];
+  for (const c of CHANNELS) {
+    const st = entry.channels?.[c.id]?.state;
+    if (st === 'done') went.push(c.label);
+    else if (st === 'skipped') continue;
+    else if (st === 'unknown') unknown.push(c.label);
+    else missing.push(c.label);
+  }
+  return { went, missing, unknown };
+}
+
 const name = (id) => SURFACES.find((s) => s.id === id)?.name || id;
 
 /** What needs you: open follow-ups first (soonest due first), then surfaces the board can't read. */
 export function needsYou(data, now = new Date()) {
   const cards = [];
+  for (const e of posts(data)) {
+    if (e.status === 'in-progress') continue;
+    const age = now - new Date((e.date || '1970-01-01') + 'T12:00:00');
+    const { missing, unknown } = reach(e);
+    if (missing.length && age > 864e5) {
+      cards.push({ kind: 'post', id: e.id, urgent: true, title: `"${e.title}" never reached ${andList(missing)}`,
+        why: `Readers there won't see it. ${missing.length === 1 ? 'Post it there' : 'Post it to the rest'}, or mark it skipped if you meant to leave it out.`, action: 'post' });
+    } else if (unknown.length && age > 864e5) {
+      cards.push({ kind: 'post', id: e.id, title: `Did "${e.title}" go to ${andList(unknown)}?`,
+        why: e.fromFeed ? 'It was published on Substack without a publish run, so the board doesn\'t know where else it went.' : 'The board has no record either way.', action: 'post' });
+    }
+  }
   const open = (data.followups || []).filter((f) => !f.done);
   open.sort((a, b) => (a.due || '9999') .localeCompare(b.due || '9999'));
   for (const f of open) {
@@ -61,8 +115,18 @@ export function story(data, cards, now = new Date()) {
   const p = data.phase;
   if (p?.name) s.push(`You're in ${p.name}${p.detail ? `, ${p.detail}` : ''}.${p.next ? ` Next: ${lower(p.next)}.` : ''}`);
   const res = data.checks?.results || {};
-  const post = res.substack?.latest;
-  if (post) s.push(`Your latest post, "${post.title}", went out ${when(post.date, now)}.`);
+  const running = (data.ledger || []).find((e) => e.status === 'in-progress');
+  if (running) s.push(`A publish run is going for "${running.title}".`);
+  const latest = posts(data)[0];
+  if (latest) {
+    const { went, missing, unknown } = reach(latest);
+    const when_ = latest.channels?.substack?.at || (latest.date + 'T12:00:00');
+    let line = `Your latest post, "${latest.title}", went out ${when(when_, now)}`;
+    line += went.length ? ` to ${andList(went)}` : '';
+    if (missing.length) line += `; ${andList(missing)} still ${missing.length === 1 ? 'needs' : 'need'} it`;
+    else if (unknown.length) line += `; no record yet for ${andList(unknown)}`;
+    s.push(line + '.');
+  }
   if (res.site?.lastChanged) s.push(`The website last changed ${when(res.site.lastChanged, now)}: ${lower(res.site.summary)}.`);
   const n = cards.length;
   s.push(n === 0 ? 'Everything agrees. Nothing needs you today.' : `${NUM[n] || `${n} things`} need${n === 1 ? 's' : ''} you.`);
@@ -75,7 +139,12 @@ const lower = (t) => String(t || '').replace(/\.$/, '').replace(/^[A-Z](?=[a-z])
 export function journal(data) {
   const mine = (data.journal || []).map((j) => ({ date: j.date + 'T12:00:00', text: j.text, url: j.url, mine: true }));
   const res = data.checks?.results || {};
-  const seen = [...(res.substack?.events || []), ...(res.site?.events || [])];
+  const ledgerEvents = [];
+  for (const e of data.ledger || []) for (const c of CHANNELS) {
+    const x = e.channels?.[c.id];
+    if (c.id !== 'substack' && x?.state === 'done' && x.at) ledgerEvents.push({ date: x.at, text: `Shared "${e.title}" on ${c.label}`, url: x.url });
+  }
+  const seen = [...(res.substack?.events || []), ...(res.site?.events || []), ...ledgerEvents];
   return [...mine, ...seen].filter((e) => e.date).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 

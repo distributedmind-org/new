@@ -3,11 +3,11 @@
      1 the story so far · 2 what needs you · 3 what's been happening · 4 the full picture (folded). */
   import { onMount } from 'svelte';
   import { SURFACES } from './surfaces.js';
-  import { story, needsYou, journal, surfaceLine, when, short } from './narrative.js';
+  import { story, needsYou, journal, surfaceLine, when, short, posts, reach, andList, CHANNELS } from './narrative.js';
 
   let state = $state('loading'); // loading | ready | signin | error
   let errMsg = $state('');
-  let data = $state({ phase: null, followups: [], journal: [], checks: null, zotero: { connected: false, userId: '' } });
+  let data = $state({ phase: null, followups: [], journal: [], ledger: [], checks: null, zotero: { connected: false, userId: '' } });
   let refreshing = $state(false);
   let showAllCards = $state(false);
   let showAllJournal = $state(false);
@@ -24,6 +24,8 @@
   const cards = $derived(needsYou(data, now));
   const lines = $derived(story(data, cards, now));
   const events = $derived(journal(data));
+  const postList = $derived(posts(data));
+  const running = $derived((data.ledger || []).find((e) => e.status === 'in-progress'));
   const done = $derived((data.followups || []).filter((f) => f.done).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || '')));
 
   function say(t) { toast = t; setTimeout(() => { if (toast === t) toast = ''; }, 3200); }
@@ -89,8 +91,35 @@
 
   function cardAction(c) {
     if (c.action === 'retry') load(true);
+    if (c.action === 'post') { full = true; setTimeout(() => document.getElementById('post-' + c.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
     if (c.action === 'key') { full = true; setTimeout(() => document.getElementById('zotero-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
   }
+
+  // While a publish run is going, refresh every 8 seconds so the narration stays live.
+  $effect(() => {
+    if (!running) return;
+    const t = setInterval(() => quietLoad(), 8000);
+    return () => clearInterval(t);
+  });
+  async function quietLoad() {
+    try {
+      const r = await fetch('/api/admin/project', { headers: { accept: 'application/json' }, credentials: 'same-origin' });
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) { const j = await r.json(); data.ledger = j.ledger; data.journal = j.journal; }
+    } catch (e) {}
+  }
+
+  // Posts: record where a post went. Feed-only posts become ledger entries the first time they're edited.
+  async function setChannel(entry, ch, state, url) {
+    const list = [...(data.ledger || [])];
+    let i = list.findIndex((e) => e.id === entry.id);
+    if (i < 0) { list.push({ id: entry.id, title: entry.title, url: entry.url, date: entry.date, status: 'finished', channels: structuredClone(entry.channels), followUps: [] }); i = list.length - 1; }
+    const e = structuredClone(list[i]);
+    e.channels[ch] = { ...(e.channels[ch] || {}), state, url: url ?? e.channels[ch]?.url ?? '', at: state === 'done' ? (e.channels[ch]?.at || new Date().toISOString()) : null };
+    list[i] = e;
+    try { const j = await put({ ledger: list }); data.ledger = j.ledger; }
+    catch (err) { say('Could not save: ' + err.message); }
+  }
+  const STATE_WORDS = { done: 'Posted', prepared: 'Not yet', failed: 'Failed', skipped: 'Skipped', unknown: "Don't know", posting: 'Posting now' };
 
   onMount(() => load());
 </script>
@@ -103,6 +132,15 @@
   <div class="note"><p class="fd-body">Couldn't load the briefing: {errMsg}. <button class="btn-quiet" onclick={() => load()}>Try again</button></p></div>
 {:else}
   <div class="pj">
+    {#if running}
+      <section class="pj-live" aria-live="polite">
+        <p class="fd-ui-sm">Publish run: "{running.title}"</p>
+        <p class="fd-body">{running.now || 'Getting ready.'}</p>
+        <p class="fd-body-sm">
+          {#each CHANNELS as c, i}{i ? ' · ' : ''}{c.label}: {STATE_WORDS[running.channels?.[c.id]?.state] || "Don't know"}{/each}
+        </p>
+      </section>
+    {/if}
     <section class="pj-layer">
       <p class="pj-label fd-ui-sm">The story so far</p>
       <div class="pj-story">
@@ -129,6 +167,8 @@
                 {#if c.kind === 'followup'}
                   {#if c.linkUrl}<a class="btn" href={c.linkUrl} target="_blank" rel="noopener">{c.linkLabel || 'Open'}</a>{/if}
                   <button class="btn-quiet" onclick={() => markDone(c.id)}>Done</button>
+                {:else if c.action === 'post'}
+                  <button class="btn" onclick={() => cardAction(c)}>Update where it went</button>
                 {:else if c.action === 'retry'}
                   <button class="btn" onclick={() => cardAction(c)} disabled={refreshing}>Try again</button>
                 {:else}
@@ -168,6 +208,45 @@
 
       {#if full}
         <div class="pj-full-body">
+          <h3 class="fd-heading-sm">Posts and where they went</h3>
+          <p class="fd-body-sm" style="color: var(--fr-muted)">Publish runs fill this in. For anything you post by hand, set it here so the board stops asking.</p>
+          {#if postList.length === 0}
+            <p class="fd-body-sm">No posts yet.</p>
+          {:else}
+            <ul class="pj-posts">
+              {#each postList as e (e.id)}
+                {@const r = reach(e)}
+                <li id={'post-' + e.id}>
+                  <p class="fd-ui">{#if e.url}<a href={e.url} target="_blank" rel="noopener">{e.title}</a>{:else}{e.title}{/if} <span class="fd-body-sm" style="color: var(--fr-muted)">· {short(e.date + 'T12:00:00')}</span></p>
+                  <p class="fd-body-sm" style="color: var(--fr-muted)">
+                    {r.went.length ? `Went to ${andList(r.went)}.` : 'Not posted anywhere yet.'}
+                    {r.missing.length ? ` Still to do: ${andList(r.missing)}.` : ''}
+                    {r.unknown.length ? ` No record for ${andList(r.unknown)}.` : ''}
+                  </p>
+                  <div class="pj-ch">
+                    {#each CHANNELS as c}
+                      {@const x = e.channels?.[c.id] || { state: 'unknown' }}
+                      <label class="fd-body-sm">
+                        <span>{c.label}</span>
+                        <select class="pj-input pj-sel" value={x.state} onchange={(ev) => setChannel(e, c.id, ev.currentTarget.value)}>
+                          <option value="done">Posted</option>
+                          <option value="prepared">Not yet</option>
+                          <option value="skipped">Skipped</option>
+                          <option value="failed">Failed</option>
+                          <option value="unknown">Don't know</option>
+                        </select>
+                        {#if x.state === 'done'}
+                          {#if x.url}<a class="fd-body-sm" href={x.url} target="_blank" rel="noopener">Open</a>
+                          {:else}<input class="pj-input pj-url" placeholder="Paste the link (optional)" onchange={(ev) => ev.currentTarget.value && setChannel(e, c.id, 'done', ev.currentTarget.value)} />{/if}
+                        {/if}
+                      </label>
+                    {/each}
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+
           <h3 class="fd-heading-sm">Every surface</h3>
           <ul class="pj-surfaces">
             {#each SURFACES as s}
@@ -289,5 +368,13 @@
   .pj-form .btn-quiet { align-self: flex-start; }
   .pj-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .pj-list li { display: flex; justify-content: space-between; gap: 12px; }
+  .pj-live { border: 2px solid var(--fr-accent); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .pj-live p { margin: 0; }
+  .pj-posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .pj-posts p { margin: 0; }
+  .pj-ch { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+  .pj-ch label { display: flex; flex-direction: column; gap: 4px; }
+  .pj-sel { min-height: 34px; }
+  .pj-url { min-height: 32px; font-size: 12px; }
   .pj-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--fr-text); color: var(--fr-bg); padding: 10px 16px; border-radius: 6px; z-index: 100; }
 </style>
