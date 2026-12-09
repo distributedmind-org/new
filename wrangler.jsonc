@@ -9,6 +9,7 @@
     { "pattern": "distributedmind.org", "custom_domain": true },
     { "pattern": "www.distributedmind.org", "custom_domain": true }
   ],
-  "kv_namespaces": [{ "binding": "HYDRA", "id": "64ae1da637944b0187d66c2dd324aca0" }],
+  "kv_namespaces": [{ "binding": "HYDRA", "id": "64ae1da637944b0187d66c2dd324aca0" },
+    { "binding": "ADMIN", "id": "a65a6923fa97467abdc713e8328407d1" }],
   "observability": { "enabled": true }
 }

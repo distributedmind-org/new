@@ -1,5 +1,5 @@
 <script>
-  /* Hydra screensaver admin. Protected by Cloudflare Access (chromaglow@gmail.com).
+  /* Screensaver tab of /admin. Protected by Cloudflare Access (chromaglow@gmail.com).
      Edit a draft with a live preview; Publish writes it to the live site (Cloudflare KV, live within a minute). */
   import { onMount } from 'svelte';
   import { DEFAULTS, RANGES, PAGES, CLIP_IDS, CLIP_INFO, PRESETS, normalize, applyPreset } from '$lib/hydra/settings.js';
@@ -117,11 +117,6 @@
   function when(iso) { try { return new Date(iso).toLocaleString(); } catch (e) { return iso; } }
 </script>
 
-<svelte:head>
-  <title>Hydra screensaver · Admin · Distributed Mind</title>
-  <meta name="robots" content="noindex, nofollow" />
-</svelte:head>
-
 {#snippet slider(label, obj, key, path, f, hint)}
   <label class="hz-row">
     <span class="hz-lab fd-ui-sm">{label}{#if hint}<small class="fd-body-sm">{hint}</small>{/if}</span>
@@ -148,11 +143,11 @@
   </label>
 {/snippet}
 
-<div class="wrap hz">
+<div class="hz">
   <header class="hz-head">
     <div>
-      <p class="fd-eyebrow" style="color: var(--fr-muted)">Admin</p>
-      <h1 class="fd-heading-lg">Hydra screensaver</h1>
+      <h2 class="fd-heading-md">Hydra screensaver</h2>
+      <p class="fd-body-sm" style="color: var(--fr-muted)">Real Hydra drift across the site after a page sits idle. Changes reach the site within a minute of Publish.</p>
     </div>
     {#if state === 'ready'}
       <div class="hz-actions">
@@ -167,7 +162,7 @@
   {#if state === 'loading'}
     <p class="fd-body">Loading…</p>
   {:else if state === 'signin'}
-    <div class="note"><p class="fd-body">Your sign-in has expired. <a href="/admin/hydra" onclick={() => location.reload()}>Reload this page</a> to sign in again with chromaglow@gmail.com.</p></div>
+    <div class="note"><p class="fd-body">Your sign-in has expired. <a href="/admin?tab=screensaver" onclick={() => location.reload()}>Reload this page</a> to sign in again with chromaglow@gmail.com.</p></div>
   {:else if state === 'error'}
     <div class="note"><p class="fd-body">Couldn't load the settings: {errMsg}</p></div>
   {:else}
@@ -310,7 +305,7 @@
 </div>
 
 <style>
-  .hz { padding-top: clamp(28px, 4vw, 48px); padding-bottom: 96px; }
+  .hz { padding-bottom: 48px; }
   .hz-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
   .hz-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .hz-actions button:disabled { opacity: .45; cursor: default; }

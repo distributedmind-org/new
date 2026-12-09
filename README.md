@@ -28,10 +28,18 @@ Live at **https://distributedmind.org** (short link: distmind.org). Lab notebook
 
 Pushing to `main` redeploys the site.
 
+## Admin: command center
+
+**/admin** (behind Cloudflare Access) has three tabs: **Project** (a briefing: the story so far, what needs you,
+what's been happening, and every surface's last change), **Look** (site colour and type; coming later) and
+**Screensaver** (below). Project data lives in Cloudflare KV (binding `ADMIN`); surface checks run on open and are
+cached for six hours. Code: `src/lib/admin/` and `src/routes/api/admin/project/`. Plan:
+https://claude.ai/artifact/4AD57uYPQfzCdKh5x4dFy3
+
 ## Hydra screensaver (Easter egg)
 
 After a page sits idle, real *Hydra* from Hanson et al. 2024 (Scientific Reports; Dryad, CC0) drift across the
-screen. Settings live in Cloudflare KV (binding `HYDRA`) and are edited at **/admin/hydra**, behind Cloudflare
+screen. Settings live in Cloudflare KV (binding `HYDRA`) and are edited at **/admin** (Screensaver tab), behind Cloudflare
 Access. Publishing there changes the live site within a minute; no deploy needed. Off by default.
 
 - `src/lib/hydra/settings.js`: every setting, its range and default

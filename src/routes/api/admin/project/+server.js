@@ -1,0 +1,60 @@
+/* Admin API for the Project tab: the phase line, follow-ups, journal and surface checks.
+   Behind Cloudflare Access (/api/admin/*) and checked again in code. */
+import { json, error } from '@sveltejs/kit';
+import { requireAdmin } from '$lib/server/access.js';
+import { runChecks } from '$lib/server/checks.js';
+
+export const prerender = false;
+const STALE_MS = 6 * 3600e3;
+
+const str = (v, n = 300) => String(v ?? '').slice(0, n).trim();
+const day = (v) => (/^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : null);
+
+export async function GET({ request, platform, url }) {
+  const email = await requireAdmin(request);
+  const kv = platform?.env?.ADMIN;
+  if (!kv) error(500, 'Admin store is not connected.');
+  const [phase, followups, journal, keys, cached] = await Promise.all(['phase', 'followups', 'journal', 'keys', 'checks'].map((k) => kv.get(k, 'json')));
+  let checks = cached;
+  if (url.searchParams.get('refresh') === '1' || !checks || Date.now() - Date.parse(checks.at) > STALE_MS) {
+    checks = await runChecks(keys || {});
+    await kv.put('checks', JSON.stringify(checks));
+  }
+  return json({
+    email, phase: phase || null, followups: followups || [], journal: journal || [], checks,
+    zotero: { connected: !!(keys?.zotero?.key), userId: keys?.zotero?.userId || '' }
+  }, { headers: { 'cache-control': 'no-store' } });
+}
+
+export async function PUT({ request, platform }) {
+  await requireAdmin(request);
+  const kv = platform?.env?.ADMIN;
+  if (!kv) error(500, 'Admin store is not connected.');
+  const b = await request.json().catch(() => null);
+  if (!b || typeof b !== 'object') error(400, 'Expected JSON.');
+  const out = {};
+  if (b.phase) {
+    out.phase = { name: str(b.phase.name, 120), detail: str(b.phase.detail, 200), next: str(b.phase.next, 300) };
+    await kv.put('phase', JSON.stringify(out.phase));
+  }
+  if (Array.isArray(b.followups)) {
+    out.followups = b.followups.slice(0, 60).map((f) => ({
+      id: str(f.id, 40) || crypto.randomUUID().slice(0, 8), title: str(f.title, 140), why: str(f.why, 240),
+      linkLabel: str(f.linkLabel, 40), linkUrl: /^https?:\/\//.test(str(f.linkUrl, 400)) ? str(f.linkUrl, 400) : '',
+      due: day(f.due), done: !!f.done, doneAt: f.done ? (day(f.doneAt) || new Date().toISOString().slice(0, 10)) : null
+    })).filter((f) => f.title);
+    await kv.put('followups', JSON.stringify(out.followups));
+  }
+  if (Array.isArray(b.journal)) {
+    out.journal = b.journal.slice(0, 300).map((j) => ({ date: day(j.date), text: str(j.text, 300), url: /^https?:\/\//.test(str(j.url, 400)) ? str(j.url, 400) : '' })).filter((j) => j.date && j.text);
+    await kv.put('journal', JSON.stringify(out.journal));
+  }
+  if (b.zotero) {
+    const keys = (await kv.get('keys', 'json')) || {};
+    keys.zotero = b.zotero.clear ? null : { userId: str(b.zotero.userId, 20), key: str(b.zotero.key, 60) };
+    await kv.put('keys', JSON.stringify(keys));
+    await kv.delete('checks');
+    out.zotero = { connected: !!keys.zotero?.key, userId: keys.zotero?.userId || '' };
+  }
+  return json(out, { headers: { 'cache-control': 'no-store' } });
+}

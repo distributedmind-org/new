@@ -47,3 +47,13 @@ export async function accessEmail(request) {
     return null;
   }
 }
+
+/** Throws 403 unless the request carries a valid Access login for an allowed email. */
+export async function requireAdmin(request) {
+  const email = await accessEmail(request);
+  if (!email) {
+    const { error } = await import('@sveltejs/kit');
+    error(403, 'Sign in at distributedmind.org/admin first.');
+  }
+  return email;
+}
