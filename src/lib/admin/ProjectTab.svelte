@@ -7,7 +7,7 @@
 
   let state = $state('loading'); // loading | ready | signin | error
   let errMsg = $state('');
-  let data = $state({ phase: null, followups: [], journal: [], ledger: [], checks: null, zotero: { connected: false, userId: '' } });
+  let data = $state({ phase: null, followups: [], journal: [], ledger: [], facts: [], checks: null, zotero: { connected: false, userId: '' } });
   let refreshing = $state(false);
   let showAllCards = $state(false);
   let showAllJournal = $state(false);
@@ -92,6 +92,7 @@
   function cardAction(c) {
     if (c.action === 'retry') load(true);
     if (c.action === 'post') { full = true; setTimeout(() => document.getElementById('post-' + c.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
+    if (c.action === 'facts') { full = true; setTimeout(() => document.getElementById('facts')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
     if (c.action === 'key') { full = true; setTimeout(() => document.getElementById('zotero-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
   }
 
@@ -119,6 +120,21 @@
     try { const j = await put({ ledger: list }); data.ledger = j.ledger; }
     catch (err) { say('Could not save: ' + err.message); }
   }
+  // Facts every page should agree on
+  const SYNC_SURFACES = [['site', 'Website'], ['substack', 'Substack'], ['github', 'GitHub'], ['orcid', 'ORCID'], ['osf', 'OSF']];
+  const SYNC_WORDS = { present: 'shows it', missing: "doesn't show it", 'no-page': 'page not made yet', 'cant-check': "couldn't check" };
+  let factDraft = $state([]);
+  let factsDirty = $state(false);
+  $effect(() => { if (!factsDirty) factDraft = structuredClone($state.snapshot(data.facts || [])); });
+  function editFact(i, key, v) { factDraft[i][key] = v; factsDirty = true; }
+  function toggleSurf(i, id) { const s = new Set(factDraft[i].surfaces); s.has(id) ? s.delete(id) : s.add(id); factDraft[i].surfaces = [...s]; factsDirty = true; }
+  function addFact() { factDraft = [...factDraft, { id: crypto.randomUUID().slice(0, 8), label: '', value: '', surfaces: ['site'] }]; factsDirty = true; }
+  function removeFact(i) { factDraft = factDraft.filter((_, j) => j !== i); factsDirty = true; }
+  async function saveFacts() {
+    try { const j = await put({ facts: factDraft.filter((f) => f.label.trim() && f.value.trim()) }); data.facts = j.facts; factsDirty = false; say('Saved. Checking every page against them now.'); load(true); }
+    catch (err) { say('Could not save: ' + err.message); }
+  }
+
   const STATE_WORDS = { done: 'Posted', prepared: 'Not yet', failed: 'Failed', skipped: 'Skipped', unknown: "Don't know", posting: 'Posting now' };
 
   onMount(() => load());
@@ -167,6 +183,9 @@
                 {#if c.kind === 'followup'}
                   {#if c.linkUrl}<a class="btn" href={c.linkUrl} target="_blank" rel="noopener">{c.linkLabel || 'Open'}</a>{/if}
                   <button class="btn-quiet" onclick={() => markDone(c.id)}>Done</button>
+                {:else if c.kind === 'sync'}
+                  {#if c.linkUrl}<a class="btn" href={c.linkUrl} target="_blank" rel="noopener">{c.linkLabel}</a>{/if}
+                  <button class="btn-quiet" onclick={() => cardAction(c)}>See the facts</button>
                 {:else if c.action === 'post'}
                   <button class="btn" onclick={() => cardAction(c)}>Update where it went</button>
                 {:else if c.action === 'retry'}
@@ -230,6 +249,7 @@
                         <span>{c.label}</span>
                         <select class="pj-input pj-sel" value={x.state} onchange={(ev) => setChannel(e, c.id, ev.currentTarget.value)}>
                           <option value="done">Posted</option>
+                          <option value="posting">Posting now</option>
                           <option value="prepared">Not yet</option>
                           <option value="skipped">Skipped</option>
                           <option value="failed">Failed</option>
@@ -246,6 +266,33 @@
               {/each}
             </ul>
           {/if}
+
+          <h3 class="fd-heading-sm" id="facts">Facts every page should agree on</h3>
+          <p class="fd-body-sm" style="color: var(--fr-muted)">Short exact phrases, checked word for word (capitals and curly quotes don't matter). Change one here and every page that still shows the old version gets flagged. LinkedIn and Facebook can't be read, so they aren't checked.</p>
+          <div class="pj-facts">
+            {#each factDraft as f, i (f.id)}
+              <div class="pj-fact">
+                <div class="pj-row">
+                  <label class="fd-ui-sm">Name<input class="pj-input" value={f.label} oninput={(e) => editFact(i, 'label', e.currentTarget.value)} maxlength="80" /></label>
+                  <label class="fd-ui-sm pj-grow">Exact phrase<input class="pj-input" value={f.value} oninput={(e) => editFact(i, 'value', e.currentTarget.value)} maxlength="300" /></label>
+                </div>
+                <div class="pj-surf">
+                  {#each SYNC_SURFACES as [id, label]}
+                    {@const st = data.checks?.sync?.[f.id]?.[id]}
+                    <label class="fd-body-sm pj-surf-item" class:miss={f.surfaces.includes(id) && st === 'missing'} class:ok={f.surfaces.includes(id) && st === 'present'}>
+                      <input type="checkbox" checked={f.surfaces.includes(id)} onchange={() => toggleSurf(i, id)} />
+                      <span>{label}{#if f.surfaces.includes(id) && st && !factsDirty}: {SYNC_WORDS[st]}{/if}</span>
+                    </label>
+                  {/each}
+                  <button class="pj-link fd-body-sm" onclick={() => removeFact(i)}>Remove</button>
+                </div>
+              </div>
+            {/each}
+          </div>
+          <div class="pj-row">
+            <button class="btn-quiet" onclick={addFact}>Add a fact</button>
+            <button class="btn" disabled={!factsDirty} onclick={saveFacts}>Save and check</button>
+          </div>
 
           <h3 class="fd-heading-sm">Every surface</h3>
           <ul class="pj-surfaces">
@@ -376,5 +423,12 @@
   .pj-ch label { display: flex; flex-direction: column; gap: 4px; }
   .pj-sel { min-height: 34px; }
   .pj-url { min-height: 32px; font-size: 12px; }
+  .pj-facts { display: flex; flex-direction: column; gap: 14px; }
+  .pj-fact .pj-row label { display: flex; flex-direction: column; gap: 4px; }
+  .pj-fact { border: 1px solid var(--fr-border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .pj-surf { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .pj-surf-item { display: inline-flex; gap: 6px; align-items: center; }
+  .pj-surf-item.miss span { color: #B05A00; font-weight: 600; }
+  .pj-surf-item.ok span { color: #2E7D4F; }
   .pj-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--fr-text); color: var(--fr-bg); padding: 10px 16px; border-radius: 6px; z-index: 100; }
 </style>

@@ -43,9 +43,10 @@ const CHECKS = {
     };
   },
   async osf() {
-    const j = await (await get('https://api.osf.io/v2/nodes/r39gu/')).json();
-    const a = j.data.attributes;
-    return { lastChanged: iso(a.date_modified), summary: `project "${a.title}"`, description: a.description || '' };
+    // OSF stopped new projects on 2026-11-16; r39gu is Ezra's profile. Preregistrations are standalone registrations.
+    const j = await (await get('https://api.osf.io/v2/users/r39gu/registrations/?page[size]=1&sort=-date_modified')).json();
+    const n = j?.links?.meta?.total ?? j?.meta?.total ?? (j?.data?.length || 0), r = j?.data?.[0]?.attributes;
+    return { lastChanged: iso(r?.date_modified), summary: n ? `${n} registration${n === 1 ? '' : 's'}; newest "${r?.title}"` : 'profile live; no registrations yet' };
   },
   async orcid() {
     const j = await (await get(`https://pub.orcid.org/v3.0/${ORCID}/record`, { headers: { accept: 'application/json' } })).json();
@@ -67,12 +68,77 @@ const CHECKS = {
   }
 };
 
-export async function runChecks(keys) {
+/* ---------- sync check: does each page carry the facts it should? ---------- */
+const stripHtml = (h) => String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;|&rsquo;|&lsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&mdash;|&ndash;/g, '-');
+export const norm = (t) => String(t || '').normalize('NFC').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, '-').replace(/\s+/g, ' ');
+
+/** Public text of each checkable surface. null = the page doesn't exist; throws = couldn't check. */
+const TEXTS = {
+  async site(platform) {
+    const paths = ['/', '/about', '/program'];
+    const parts = await Promise.all(paths.map(async (p) => {
+      const req = new Request('https://distributedmind.org' + p);
+      const r = platform?.env?.ASSETS ? await platform.env.ASSETS.fetch(req) : await get(req.url);
+      return r.ok ? stripHtml(await r.text()) : '';
+    }));
+    return parts.join(' ');
+  },
+  async substack() {
+    const [about, feed] = await Promise.all([get('https://distmind.substack.com/about').then((r) => r.text()), get('https://distmind.substack.com/feed').then((r) => r.text())]);
+    const chan = (feed.match(/<channel>[\s\S]*?<item>/) || [''])[0];
+    return stripHtml(about) + ' ' + stripHtml(chan.replace(/<!\[CDATA\[|\]\]>/g, ''));
+  },
+  async github() {
+    const org = await (await get('https://api.github.com/orgs/distributedmind-org', { headers: { accept: 'application/vnd.github+json' } })).json();
+    let readme = null;
+    try { readme = await (await get('https://raw.githubusercontent.com/distributedmind-org/.github/main/profile/README.md')).text(); } catch (e) { if (!/404/.test(String(e.message))) throw e; }
+    if (readme == null && !org.description) return null;
+    return [org.name, org.description, org.blog, readme].filter(Boolean).join(' ');
+  },
+  async orcid() {
+    const j = await (await get(`https://pub.orcid.org/v3.0/${ORCID}/person`, { headers: { accept: 'application/json' } })).json();
+    const n = j?.name || {};
+    const urls = (j?.['researcher-urls']?.['researcher-url'] || []).map((u) => `${u['url-name'] || ''} ${u.url?.value || ''}`);
+    const kw = (j?.keywords?.keyword || []).map((k) => k.content);
+    return [n['given-names']?.value, n['family-name']?.value, n['credit-name']?.value, j?.biography?.content, ...urls, ...kw, ORCID].filter(Boolean).join(' ');
+  },
+  async osf() {
+    const j = await (await get('https://api.osf.io/v2/users/r39gu/')).json();
+    const a = j?.data?.attributes || {};
+    return [a.full_name, a.given_name, a.family_name, JSON.stringify(a.social || {}), JSON.stringify(a.employment || []), JSON.stringify(a.education || [])].join(' ');
+  }
+};
+
+/** For each fact and each surface it should appear on: present | missing | no-page | cant-check */
+export async function runSync(facts, platform) {
+  const wanted = new Set((facts || []).flatMap((f) => f.surfaces || []).filter((id) => TEXTS[id]));
+  const texts = {};
+  await Promise.all([...wanted].map(async (id) => {
+    try { const t = await TEXTS[id](platform); texts[id] = t == null ? { state: 'no-page' } : { state: 'ok', text: norm(t) }; }
+    catch (e) { texts[id] = { state: 'cant-check', error: String(e.message || e).slice(0, 100) }; }
+  }));
+  const out = {};
+  for (const f of facts || []) {
+    out[f.id] = {};
+    for (const id of f.surfaces || []) {
+      const t = texts[id];
+      if (!t) out[f.id][id] = 'cant-check';
+      else if (t.state !== 'ok') out[f.id][id] = t.state;
+      else out[f.id][id] = t.text.includes(norm(f.value)) ? 'present' : 'missing';
+    }
+  }
+  return out;
+}
+
+export async function runChecks(keys, facts = [], platform = null) {
   const out = {};
   await Promise.all(Object.entries(CHECKS).map(async ([id, fn]) => {
     try { out[id] = { state: 'ok', ...(await fn(keys)) }; }
     catch (e) { out[id] = { state: 'cant-reach', error: String(e.message || e).slice(0, 120) }; }
   }));
   for (const id of TRACKED_BY_LEDGER) out[id] = { state: 'ledger' };
-  return { at: new Date().toISOString(), results: out };
+  let sync = {};
+  try { sync = await runSync(facts, platform); } catch (e) {}
+  return { at: new Date().toISOString(), results: out, sync };
 }

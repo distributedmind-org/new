@@ -3,7 +3,9 @@
 import { SURFACES } from './surfaces.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const NUM = ['Nothing', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things'];
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const cap = (n) => WORDS[n] || String(n);
+const NUM = WORDS.map((w, i) => (i === 0 ? 'Nothing' : `${w} thing${i === 1 ? '' : 's'}`));
 
 /** "Dec 8" (adds the year when it isn't this year) */
 export function short(dateLike, now = new Date()) {
@@ -95,6 +97,10 @@ export function needsYou(data, now = new Date()) {
         why: e.fromFeed ? 'It was published on Substack without a publish run, so the board doesn\'t know where else it went.' : 'The board has no record either way.', action: 'post' });
     }
   }
+  for (const g of outOfStep(data)) {
+    cards.push({ kind: 'sync', id: g.surface, title: `${name(g.surface)} is out of step with your facts`,
+      why: `It doesn't show ${andList(g.facts.map((f) => `${f.label.toLowerCase()} ("${f.value}")`))}.`, linkLabel: `Open ${name(g.surface)}`, linkUrl: SURFACES.find((x) => x.id === g.surface)?.url, action: 'facts' });
+  }
   const open = (data.followups || []).filter((f) => !f.done);
   open.sort((a, b) => (a.due || '9999') .localeCompare(b.due || '9999'));
   for (const f of open) {
@@ -107,6 +113,16 @@ export function needsYou(data, now = new Date()) {
     if (r.state === 'needs-key') cards.push({ kind: 'key', id, title: `${name(id)} isn't connected yet`, why: `Add a read-only key so the board can show when your ${name(id)} library last changed.`, action: 'key' });
   }
   return cards;
+}
+
+/** Facts missing from pages that exist, grouped by page. */
+export function outOfStep(data) {
+  const sync = data.checks?.sync || {};
+  const by = {};
+  for (const f of data.facts || []) for (const [surf, st] of Object.entries(sync[f.id] || {})) {
+    if (st === 'missing') (by[surf] ||= []).push(f);
+  }
+  return Object.entries(by).map(([surface, facts]) => ({ surface, facts }));
 }
 
 /** The story so far: two to four sentences. */
@@ -128,6 +144,8 @@ export function story(data, cards, now = new Date()) {
     s.push(line + '.');
   }
   if (res.site?.lastChanged) s.push(`The website last changed ${when(res.site.lastChanged, now)}: ${lower(res.site.summary)}.`);
+  const drift = outOfStep(data).length;
+  if ((data.facts || []).length && data.checks?.sync) s.push(drift ? `${drift === 1 ? 'One page is' : `${cap(drift)} pages are`} out of step with your facts.` : 'Every page checked carries your facts.');
   const n = cards.length;
   s.push(n === 0 ? 'Everything agrees. Nothing needs you today.' : `${NUM[n] || `${n} things`} need${n === 1 ? 's' : ''} you.`);
   return s;

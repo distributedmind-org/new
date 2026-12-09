@@ -31,14 +31,14 @@ export async function GET({ request, platform, url }) {
   const email = await requireAdmin(request);
   const kv = platform?.env?.ADMIN;
   if (!kv) error(500, 'Admin store is not connected.');
-  const [phase, followups, journal, keys, cached, ledger] = await Promise.all(['phase', 'followups', 'journal', 'keys', 'checks', 'ledger'].map((k) => kv.get(k, 'json')));
+  const [phase, followups, journal, keys, cached, ledger, facts] = await Promise.all(['phase', 'followups', 'journal', 'keys', 'checks', 'ledger', 'facts'].map((k) => kv.get(k, 'json')));
   let checks = cached;
   if (url.searchParams.get('refresh') === '1' || !checks || Date.now() - Date.parse(checks.at) > STALE_MS) {
-    checks = await runChecks(keys || {});
+    checks = await runChecks(keys || {}, facts || [], platform);
     await kv.put('checks', JSON.stringify(checks));
   }
   return json({
-    email, phase: phase || null, followups: followups || [], journal: journal || [], ledger: ledger || [], checks,
+    email, phase: phase || null, followups: followups || [], journal: journal || [], ledger: ledger || [], facts: facts || [], checks,
     zotero: { connected: !!(keys?.zotero?.key), userId: keys?.zotero?.userId || '' }
   }, { headers: { 'cache-control': 'no-store' } });
 }
@@ -69,6 +69,15 @@ export async function PUT({ request, platform }) {
   if (Array.isArray(b.ledger)) {
     out.ledger = b.ledger.slice(0, 200).map(cleanEntry).filter((e) => e.title);
     await kv.put('ledger', JSON.stringify(out.ledger));
+  }
+  if (Array.isArray(b.facts)) {
+    const SURF = ['site', 'substack', 'github', 'orcid', 'osf'];
+    out.facts = b.facts.slice(0, 40).map((f) => ({
+      id: str(f.id, 40) || crypto.randomUUID().slice(0, 8), label: str(f.label, 80), value: str(f.value, 300),
+      surfaces: Array.isArray(f.surfaces) ? f.surfaces.filter((x) => SURF.includes(x)) : []
+    })).filter((f) => f.label && f.value);
+    await kv.put('facts', JSON.stringify(out.facts));
+    await kv.delete('checks');
   }
   if (b.zotero) {
     const keys = (await kv.get('keys', 'json')) || {};
