@@ -1,0 +1,34 @@
+{
+  "fournee": "6ec446ecea9333d9d49769c4a637c4427b798278",
+  "copied": "2026-12-09",
+  "scripts": [
+    "tokens.js",
+    "readability.js",
+    "gallery.js",
+    "fills.js",
+    "store.js",
+    "panel.js",
+    "type-tokens.js",
+    "library.js",
+    "fontface.js",
+    "typecheck.js",
+    "licence.js",
+    "fd-gallery.js",
+    "emit.js",
+    "recipe.js",
+    "fd-panel.js",
+    "sprinkles.js",
+    "standards.js",
+    "pass.js",
+    "passview.js",
+    "shell.js",
+    "steps.js",
+    "apply.js"
+  ],
+  "styles": [
+    "panel.css",
+    "fd-panel.css",
+    "shell.css",
+    "passview.css"
+  ]
+}

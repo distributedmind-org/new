@@ -1,15 +1,14 @@
 <script>
   /* Distributed Mind command center. Behind Cloudflare Access (chromaglow@gmail.com).
-     Project: the briefing · Look: site colour and type (phase 4) · Screensaver: the Hydra Easter egg. */
+     Project: the briefing · Screensaver: the Hydra Easter egg · top right: Fournee settings (the site's look). */
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import ProjectTab from '$lib/admin/ProjectTab.svelte';
-  import LookTab from '$lib/admin/LookTab.svelte';
+  import FourneeSettings from '$lib/admin/FourneeSettings.svelte';
   import ScreensaverTab from '$lib/admin/ScreensaverTab.svelte';
 
   const TABS = [
     { id: 'project', label: 'Project' },
-    { id: 'look', label: 'Look' },
     { id: 'screensaver', label: 'Screensaver' }
   ];
   const tab = $derived(TABS.some((t) => t.id === page.url.searchParams.get('tab')) ? page.url.searchParams.get('tab') : 'project');
@@ -34,8 +33,11 @@
 
 <div class="wrap cc">
   <header class="cc-head">
-    <p class="fd-eyebrow" style="color: var(--fr-muted)">Admin</p>
-    <h1 class="fd-heading-lg">Command center</h1>
+    <div>
+      <p class="fd-eyebrow" style="color: var(--fr-muted)">Admin</p>
+      <h1 class="fd-heading-lg">Command center</h1>
+    </div>
+    <FourneeSettings />
   </header>
   <div class="cc-tabs" role="tablist" aria-label="Command center sections">
     {#each TABS as t, i}
@@ -43,13 +45,13 @@
     {/each}
   </div>
   <div id={'panel-' + tab} role="tabpanel" aria-labelledby={'tab-' + tab} class="cc-panel">
-    {#if tab === 'project'}<ProjectTab />{:else if tab === 'look'}<LookTab />{:else}<ScreensaverTab />{/if}
+    {#if tab === 'project'}<ProjectTab />{:else}<ScreensaverTab />{/if}
   </div>
 </div>
 
 <style>
   .cc { padding-top: clamp(28px, 4vw, 48px); }
-  .cc-head { margin-bottom: 18px; }
+  .cc-head { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .cc-head h1 { margin: 4px 0 0; }
   .cc-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--fr-border); margin-bottom: 28px; overflow-x: auto; }
   .cc-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 14px; color: var(--fr-muted); cursor: pointer; white-space: nowrap; }

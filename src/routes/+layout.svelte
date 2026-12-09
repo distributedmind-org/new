@@ -24,7 +24,7 @@
   }
 </script>
 
-<svelte:head>{@html head}</svelte:head>
+<svelte:head>{@html head}<link rel="stylesheet" href="/fournee/look.css" /></svelte:head>
 
 <div use:mise={{ recipe: recipes[mode], baseUrl: FONT_BASE }} style="display: flex; flex-direction: column; min-height: 100vh">
   <Header onToggleTheme={toggleTheme} {mode} />

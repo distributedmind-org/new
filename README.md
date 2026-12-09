@@ -30,9 +30,14 @@ Pushing to `main` redeploys the site.
 
 ## Admin: command center
 
-**/admin** (behind Cloudflare Access) has three tabs: **Project** (a briefing: the story so far, what needs you,
-what's been happening, and every surface's last change), **Look** (site colour and type; coming later) and
-**Screensaver** (below). Project data lives in Cloudflare KV (binding `ADMIN`); surface checks run on open and are
+**/admin** (behind Cloudflare Access) has two tabs, **Project** (a briefing: the story so far, what needs you,
+what's been happening, every post and where it went, the facts every page should agree on) and **Screensaver**
+(below), plus **Fournee settings** at the top right: Fournée's own four-step panel (Frosting, Fontdant, Spec, Expo)
+in a drawer, exactly as Fournée's docs/app-reference.md describes. Publish saves the look as CSS in KV
+(`fournee:published`); every page loads it from `/fournee/look.css` after the built-in recipes. A light look applies in
+light mode, a dark look when visitors choose dark; type comes from the latest Publish. The panel and font library are
+copied from Fournée by `node scripts/copy-fournee-panel.mjs <fournee checkout> <commit>` into `static/fournee/panel`
+and `static/fonts` (commit recorded in `static/fournee/panel/manifest.json`); never edit the copies. Project data lives in Cloudflare KV (binding `ADMIN`); surface checks run on open and are
 cached for six hours. Code: `src/lib/admin/` and `src/routes/api/admin/project/`. Plan:
 https://claude.ai/artifact/4AD57uYPQfzCdKh5x4dFy3
 
