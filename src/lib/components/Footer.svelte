@@ -6,7 +6,7 @@
     <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; max-width: 420px">
       <img class="only-light" src="/brand/dm-symbol-full-color.svg" alt="Distributed Mind" width="48" height="48" />
       <img class="only-dark" src="/brand/dm-symbol-full-color-on-dark.svg" alt="Distributed Mind" width="48" height="48" />
-      <p class="fd-body-sm muted" style="margin: 0">Independent computational research on decentralized control: <em>Hydra</em> nerve nets, distributed agents, embodied models. Run by Ezra Shively-Stjarna.</p>
+      <p class="fd-body-sm muted" style="margin: 0">Independent computational research on decentralized control: <em>Hydra</em> nerve nets, distributed agents, embodied models. Run by Ezra Shively Stjärna.</p>
     </div>
     <nav aria-label="Footer" class="nav fd-ui--nav" style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; align-content: start">
       <a href="/program">Program</a><a href={site.substack}>Substack</a>

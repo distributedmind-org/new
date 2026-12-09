@@ -5,16 +5,16 @@
 
 <svelte:head>
   <title>About · Distributed Mind</title>
-  <meta name="description" content="Ezra Shively-Stjarna: design researcher, builder and independent researcher in computational neuroscience, and how the program works." />
+  <meta name="description" content="Ezra Shively Stjärna: design researcher, builder and independent researcher in computational neuroscience, and how the program works." />
   <meta property="og:title" content="About · Distributed Mind" />
-  <meta property="og:description" content="Ezra Shively-Stjarna: design researcher, builder and independent researcher in computational neuroscience, and how the program works." />
+  <meta property="og:description" content="Ezra Shively Stjärna: design researcher, builder and independent researcher in computational neuroscience, and how the program works." />
 </svelte:head>
 
 <section aria-labelledby="hi" style="padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(48px, 5vw, 72px)">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px">
 <figure style="flex: 1 1 340px; max-width: 440px; margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="/images/ezra-portrait.webp" width="880" height="1100" alt="Ezra Shively-Stjarna, smiling, in round glasses, in front of a large black-and-white city map." style="width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 6px; border: 1px solid var(--fr-border); display: block">
-<figcaption class="fd-caption" style="color: var(--fr-muted)">Ezra Shively-Stjarna</figcaption>
+<img src="/images/ezra-portrait.webp" width="880" height="1100" alt="Ezra Shively Stjärna, smiling, in round glasses, in front of a large black-and-white city map." style="width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 6px; border: 1px solid var(--fr-border); display: block">
+<figcaption class="fd-caption" style="color: var(--fr-muted)">Ezra Shively Stjärna</figcaption>
 </figure>
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p class="fd-eyebrow" style="color: var(--fr-muted)">About</p>

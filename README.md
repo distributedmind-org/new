@@ -1,6 +1,6 @@
 # distributedmind.org
 
-The website for **Distributed Mind**, an independent, open research program by Ezra Shively-Stjarna on how little
+The website for **Distributed Mind**, an independent, open research program by Ezra Shively Stjärna on how little
 central control a system can have and still behave adaptively. First project: a model of the *Hydra* nerve net.
 
 Live at **https://distributedmind.org** (short link: distmind.org). Lab notebook: https://distmind.substack.com

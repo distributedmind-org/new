@@ -27,5 +27,5 @@ export function citation(o) {
   const year = o.year || 'forthcoming';
   const kind = o.kind ? ` [${o.kind}]` : '';
   const doi = o.doi ? `https://doi.org/${o.doi}` : 'DOI assigned on release';
-  return `Shively-Stjarna, E. (${year}). ${o.title}${kind}. ${o.venue}. ${doi}`;
+  return `Shively Stjärna, E. (${year}). ${o.title}${kind}. ${o.venue}. ${doi}`;
 }
