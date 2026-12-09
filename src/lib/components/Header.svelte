@@ -3,7 +3,11 @@
   import { nav } from '$lib/data/site.js';
   import MoonJelly from './MoonJelly.svelte';
   import Arrow from './Arrow.svelte';
-  let { onToggleTheme, mode = 'light' } = $props();
+  let { onToggleTheme, mode = 'light', hasCustom = false } = $props();
+  const NAMES = { light: 'light', dark: 'dark', custom: 'custom' };
+  const next = $derived(mode === 'light' ? 'dark' : mode === 'dark' && hasCustom ? 'custom' : 'light');
+  const label = $derived(`Look: ${NAMES[mode]}. Switch to ${NAMES[next]}`);
+  const tip = $derived(hasCustom ? `Light, dark or custom (a moon jellyfish). Now ${NAMES[mode]}; next ${NAMES[next]}.` : 'Light or dark (a moon jellyfish)');
   let open = $state(false);
   const current = (href) => page.url.pathname === href || (href !== '/' && page.url.pathname.startsWith(href.split('/').slice(0, 2).join('/') + '/'));
 </script>
@@ -19,10 +23,10 @@
       {#each nav as item}
         <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
       {/each}
-      <button type="button" class="icon-btn" aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title="Light or dark (a moon jellyfish)" onclick={onToggleTheme}><MoonJelly /></button>
+      <button type="button" class="icon-btn" aria-label={label} title={tip} onclick={onToggleTheme}><MoonJelly /></button>
     </nav>
     <div class="menu-btn" style="gap: 8px">
-      <button type="button" class="icon-btn" aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onclick={onToggleTheme}><MoonJelly /></button>
+      <button type="button" class="icon-btn" aria-label={label} title={tip} onclick={onToggleTheme}><MoonJelly /></button>
       <button type="button" class="btn-quiet fd-ui--button" aria-expanded={open} aria-controls="mobile-menu" onclick={() => (open = !open)}>
         <Arrow kind={open ? 'close' : 'menu'} size={18} />Menu
       </button>

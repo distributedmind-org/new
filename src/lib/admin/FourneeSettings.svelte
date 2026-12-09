@@ -1,6 +1,6 @@
 <script>
   /* "Fournee settings": the button and drawer from Fournée's docs/app-reference.md, copied, not redesigned.
-     One look for the whole site (publishFor 'everyone'). The panel (static/fournee/panel, copied by
+     One look for the whole site (publishFor 'everyone'), published as the "custom" stop of the moon jellyfish. The panel (static/fournee/panel, copied by
      scripts/copy-fournee-panel.mjs) loads only when the drawer opens. The page changes live; nothing is kept
      until Publish; closing without publishing puts the published look back. */
   import { onDestroy } from 'svelte';
@@ -18,7 +18,6 @@
   let published = $state(null);
   let host;
   let steps = null;
-  let publishedSinceOpen = false;
   let downInside = false;
 
   const maxW = () => Math.max(MIN_W, (typeof window !== 'undefined' ? window.innerWidth : 1400) - STRIP);
@@ -71,16 +70,12 @@
     try {
       const recipe = steps.recipe();
       const clean = window.MiseApply.clean(recipe);
-      const full = window.MiseApply.css(recipe, { baseUrl: FONTS });
-      const type = window.FontdantEmit.css(clean.fontdant, { baseUrl: FONTS });
-      let colors = full.endsWith(type) ? full.slice(0, full.length - type.length) : full;
-      const scheme = clean.scheme === 'Dark' ? 'dark' : 'light';
-      // light applies only in light mode, dark only when the visitor picked dark (the moon jellyfish switch)
-      colors = colors.replace(':root:root:root {', scheme === 'dark' ? ':root:root:root[data-theme="dark"] {' : ':root:root:root:not([data-theme="dark"]) {');
-      const r = await fetch('/api/admin/fournee/publish', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ scheme, colors, type }) });
+      // the whole look, scoped to the custom mode: every :root rule (colours, contrast block, type variables)
+      // applies only when a visitor has picked custom with the moon jellyfish
+      const css = window.MiseApply.css(recipe, { baseUrl: FONTS }).replace(/(?::root)+/g, ':root:root:root[data-theme="custom"]');
+      const r = await fetch('/api/admin/fournee/publish', { method: 'PUT', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ css, scheme: clean.scheme === 'Dark' ? 'dark' : 'light' }) });
       if (!r.ok) throw new Error((await r.text()).slice(0, 160));
-      publishedSinceOpen = true;
-      status = `Published the ${scheme} look for the whole site. Visitors see it within a minute.`;
+      status = 'Published as the custom look. Visitors still start on light; the moon jellyfish now cycles light, dark, custom. Live within a minute.';
       repaintPublished();
       refreshPublished();
     } catch (e) { status = 'The panel saved it, but the site copy failed: ' + e.message; }
@@ -115,16 +110,16 @@
     finally { loading = false; }
   }
 
-  function show() { open = true; publishedSinceOpen = false; status = ''; refreshPublished(); setTimeout(mountPanel, 0); }
+  function show() { open = true; status = ''; refreshPublished(); setTimeout(mountPanel, 0); }
   function close() {
     open = false;
     clearDraft();
     if (steps) { try { host.innerHTML = ''; } catch (e) {} steps = null; }
   }
 
-  async function unpublish(which) {
-    const r = await fetch('/api/admin/fournee/publish?scheme=' + which, { method: 'DELETE', credentials: 'same-origin' });
-    status = r.ok ? (which === 'all' ? 'Removed the published look. The site is back on its built-in look.' : `Removed the published ${which} look.`) : 'Could not remove it.';
+  async function unpublish() {
+    const r = await fetch('/api/admin/fournee/publish', { method: 'DELETE', credentials: 'same-origin' });
+    status = r.ok ? 'Removed the custom look. The jellyfish is back to light and dark.' : 'Could not remove it.';
     repaintPublished(); refreshPublished();
   }
 
@@ -177,17 +172,12 @@
       <section class="fs-more" aria-labelledby="fs-pub">
         <h3 id="fs-pub" class="fd-ui">What visitors see</h3>
         <p class="fd-body-sm" style="color: var(--fr-muted)">
-          Light mode: {published?.light ? `published look, ${when(published.light.at)}` : 'the built-in look'}.
-          Dark mode: {published?.dark ? `published look, ${when(published.dark.at)}` : 'the built-in look'}.
-          {#if published?.type}Type comes from the {published.type.from} look published {when(published.type.at)}.{/if}
-          To publish a dark look, build one with a dark background; it applies when visitors pick dark with the moon jellyfish.
+          Everyone starts on the built-in light look. The moon jellyfish cycles light, dark{published?.custom ? ', custom' : ''}.
+          {published?.custom ? `Custom: the look published ${when(published.custom.at)}.` : 'Publish here to add a custom look as the third stop.'}
+          Each visitor's pick is remembered in their browser.
         </p>
-        {#if published?.light || published?.dark}
-          <div class="fs-row">
-            {#if published?.light}<button type="button" class="btn-quiet" onclick={() => unpublish('light')}>Remove the light look</button>{/if}
-            {#if published?.dark}<button type="button" class="btn-quiet" onclick={() => unpublish('dark')}>Remove the dark look</button>{/if}
-            <button type="button" class="btn-quiet" onclick={() => unpublish('all')}>Back to the built-in look</button>
-          </div>
+        {#if published?.custom}
+          <div class="fs-row"><button type="button" class="btn-quiet" onclick={unpublish}>Remove the custom look</button></div>
         {/if}
       </section>
     </div>
