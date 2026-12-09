@@ -71,7 +71,7 @@
   }
 
   function loadPreset(s) {
-    const keep = { enabled: draft.enabled, idleSeconds: draft.idleSeconds, phones: draft.phones, pages: draft.pages };
+    const keep = { enabled: draft.enabled, idleSeconds: draft.idleSeconds, phones: draft.phones, logoTap: draft.logoTap, pages: draft.pages };
     draft = normalize({ ...structuredClone(s), ...keep });
   }
 
@@ -184,6 +184,7 @@
             </div>
           </div>
           {@render toggle('Show on phones and tablets', draft, 'phones', 'Off is kinder: idle on a phone usually means the screen is off.')}
+          {@render seg('Five quick clicks on the logo start it', draft, 'logoTap', [['always', 'Always'], ['whenOn', 'Only when switched on'], ['off', 'Off']])}
           <p class="fd-body-sm" style="color: var(--fr-muted)">Always off for visitors whose device asks for reduced motion.</p>
         </section>
 

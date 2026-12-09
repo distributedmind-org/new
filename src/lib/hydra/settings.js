@@ -25,6 +25,7 @@ export const DEFAULTS = {
   enabled: false,
   idleSeconds: 180,
   phones: false,
+  logoTap: 'always', // five quick clicks on the logo start it now: always | whenOn | off
   pages: { home: true, program: true, experiments: true, notebook: true, outputs: true, about: true },
   maxAtOnce: 3,
   gapMin: 3,
@@ -64,7 +65,8 @@ export const DEFAULTS = {
 const ENUMS = {
   'size.bias': ['small', 'even', 'large'],
   'motion.direction': ['any', 'sideways', 'rising', 'wander'],
-  'interact.onMove': ['fade', 'scatter', 'stay']
+  'interact.onMove': ['fade', 'scatter', 'stay'],
+  logoTap: ['always', 'whenOn', 'off']
 };
 
 /* [min, max] for every number; also drives the admin sliders */
@@ -106,6 +108,7 @@ export function normalize(input) {
     enabled: bool(s.enabled, D.enabled),
     idleSeconds: clamp(s.idleSeconds, RANGES.idleSeconds, D.idleSeconds),
     phones: bool(s.phones, D.phones),
+    logoTap: pick(s.logoTap, ENUMS.logoTap, D.logoTap),
     pages: {},
     maxAtOnce: Math.round(clamp(s.maxAtOnce, RANGES.maxAtOnce, D.maxAtOnce)),
     gapMin: clamp(s.gapMin, RANGES.gapMin, D.gapMin),
@@ -162,6 +165,7 @@ export function applyPreset(base, name) {
     enabled: base.enabled,
     idleSeconds: base.idleSeconds,
     phones: base.phones,
+    logoTap: base.logoTap,
     pages: base.pages,
     look: { ...d.look, ...(p.look || {}) },
     size: { ...d.size, ...(p.size || {}) },

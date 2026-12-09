@@ -11,7 +11,7 @@
 <a class="skip fd-ui--button" href="#main">Skip to content</a>
 <header style="border-bottom: 1px solid var(--fr-border); background: var(--fr-bg)">
   <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px">
-    <a href="/" aria-label="Distributed Mind, home" style="display: block; line-height: 0">
+    <a href="/" aria-label="Distributed Mind, home" data-hydra-logo style="display: block; line-height: 0">
       <img class="lockup only-light" src="/brand/dm-horizontal-full-color.svg" alt="Distributed Mind" width="241" height="48" style="height: 48px; width: 241px" />
       <img class="lockup only-dark" src="/brand/dm-horizontal-full-color-on-dark.svg" alt="Distributed Mind" width="241" height="48" style="height: 48px; width: 241px" />
     </a>
